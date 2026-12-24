@@ -1,0 +1,239 @@
+      node4
+nodes    0   1
+  0      2   0
+  1    269   5
+  2    194   0
+  3    124   1
+  4     81   3
+  5      1  45
+  6      0  43
+  7      0  38
+  8      1  22
+  9      1  19
+  10     0  13
+  11     0  10
+  12     0  11
+  13     0   7
+  14     0   4
+  15     0   6
+  16     0   1
+  17     0   2
+  19     0   2
+  20     0   2
+  22     0   1
+  24     0   1
+  27     0   1
+  33     0   1
+  <NA>   1  17
+, , status = 0
+
+         node4
+rx          0   1
+  Obs     124  23
+  Lev     127  22
+  Lev+5FU 152  29
+
+, , status = 1
+
+         node4
+rx          0   1
+  Obs     104  64
+  Lev      94  67
+  Lev+5FU  73  50
+
+Call: survfit(formula = Surv(time, status) ~ rx, data = d, conf.type = "log-log")
+
+                rx=Obs 
+        time       n.risk      n.event     survival      std.err lower 95% CI 
+    1.83e+03     1.60e+02     1.49e+02     5.26e-01     2.82e-02     4.69e-01 
+upper 95% CI 
+    5.79e-01 
+
+                rx=Lev 
+        time       n.risk      n.event     survival      std.err lower 95% CI 
+    1.83e+03     1.64e+02     1.44e+02     5.35e-01     2.83e-02     4.78e-01 
+upper 95% CI 
+    5.89e-01 
+
+                rx=Lev+5FU 
+        time       n.risk      n.event     survival      std.err lower 95% CI 
+    1.83e+03     1.87e+02     1.11e+02     6.34e-01     2.77e-02     5.77e-01 
+upper 95% CI 
+    6.85e-01 
+
+Call: survfit(formula = Surv(time, status) ~ node4 + rx, data = d, 
+    conf.type = "log-log")
+
+                node4=0, rx=Obs     
+        time       n.risk      n.event     survival      std.err lower 95% CI 
+    1.83e+03     1.36e+02     8.80e+01     6.12e-01     3.23e-02     5.46e-01 
+upper 95% CI 
+    6.72e-01 
+
+                node4=0, rx=Lev     
+        time       n.risk      n.event     survival      std.err lower 95% CI 
+    1.83e+03     1.40e+02     7.90e+01     6.42e-01     3.22e-02     5.75e-01 
+upper 95% CI 
+    7.02e-01 
+
+                node4=0, rx=Lev+5FU 
+        time       n.risk      n.event     survival      std.err lower 95% CI 
+    1.83e+03     1.55e+02     6.50e+01     7.10e-01     3.03e-02     6.46e-01 
+upper 95% CI 
+    7.65e-01 
+
+                node4=1, rx=Obs     
+        time       n.risk      n.event     survival      std.err lower 95% CI 
+    1.83e+03     2.40e+01     6.10e+01     2.99e-01     4.91e-02     2.07e-01 
+upper 95% CI 
+    3.96e-01 
+
+                node4=1, rx=Lev     
+        time       n.risk      n.event     survival      std.err lower 95% CI 
+    1826.250       24.000       65.000        0.270        0.047        0.182 
+upper 95% CI 
+       0.364 
+
+                node4=1, rx=Lev+5FU 
+        time       n.risk      n.event     survival      std.err lower 95% CI 
+    1.83e+03     3.20e+01     4.60e+01     4.18e-01     5.55e-02     3.08e-01 
+upper 95% CI 
+    5.23e-01 
+
+Call:
+survdiff(formula = Surv(time, status) ~ rx, data = d)
+
+             N Observed Expected (O-E)^2/E (O-E)^2/V
+rx=Obs     315      168      148      2.58      3.85
+rx=Lev     310      161      146      1.52      2.25
+rx=Lev+5FU 304      123      157      7.55     11.62
+
+ Chisq= 11.7  on 2 degrees of freedom, p= 0.003 
+Call:
+survdiff(formula = Surv(time, status) ~ node4, data = d)
+
+          N Observed Expected (O-E)^2/E (O-E)^2/V
+node4=0 674      271    358.7      21.5       105
+node4=1 255      181     93.3      82.5       105
+
+ Chisq= 105  on 1 degrees of freedom, p= <2e-16 
+Call:
+coxph(formula = Surv(time, status) ~ rx + node4 + age + sex, 
+    data = d, x = TRUE)
+
+  n= 929, number of events= 452 
+
+               coef exp(coef)  se(coef)      z Pr(>|z|)    
+rxLev     -0.039722  0.961057  0.110367 -0.360  0.71892    
+rxLev+5FU -0.383356  0.681570  0.118869 -3.225  0.00126 ** 
+node4      0.973619  2.647509  0.097277 10.009  < 2e-16 ***
+age        0.006117  1.006136  0.004035  1.516  0.12954    
+sex        0.027971  1.028366  0.094370  0.296  0.76693    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+          exp(coef) exp(-coef) lower .95 upper .95
+rxLev        0.9611     1.0405    0.7741    1.1931
+rxLev+5FU    0.6816     1.4672    0.5399    0.8604
+node4        2.6475     0.3777    2.1879    3.2036
+age          1.0061     0.9939    0.9982    1.0141
+sex          1.0284     0.9724    0.8547    1.2373
+
+Concordance= 0.638  (se = 0.013 )
+Likelihood ratio test= 103.9  on 5 df,   p=<2e-16
+Wald test            = 112  on 5 df,   p=<2e-16
+Score (logrank) test = 119.5  on 5 df,   p=<2e-16
+
+Call:
+coxph(formula = Surv(time, status) ~ rx * node4 + age + sex, 
+    data = d, x = TRUE)
+
+  n= 929, number of events= 452 
+
+                     coef exp(coef)  se(coef)      z Pr(>|z|)    
+rxLev           -0.078566  0.924441  0.142344 -0.552  0.58098    
+rxLev+5FU       -0.419840  0.657152  0.152889 -2.746  0.00603 ** 
+node4            0.913135  2.492124  0.159682  5.718 1.08e-08 ***
+age              0.006152  1.006171  0.004042  1.522  0.12806    
+sex              0.027167  1.027540  0.094386  0.288  0.77347    
+rxLev:node4      0.097875  1.102825  0.225450  0.434  0.66419    
+rxLev+5FU:node4  0.092783  1.097224  0.243085  0.382  0.70269    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+                exp(coef) exp(-coef) lower .95 upper .95
+rxLev              0.9244     1.0817    0.6994    1.2219
+rxLev+5FU          0.6572     1.5217    0.4870    0.8868
+node4              2.4921     0.4013    1.8224    3.4079
+age                1.0062     0.9939    0.9982    1.0142
+sex                1.0275     0.9732    0.8540    1.2363
+rxLev:node4        1.1028     0.9068    0.7089    1.7156
+rxLev+5FU:node4    1.0972     0.9114    0.6814    1.7669
+
+Concordance= 0.638  (se = 0.013 )
+Likelihood ratio test= 104.1  on 7 df,   p=<2e-16
+Wald test            = 111.5  on 7 df,   p=<2e-16
+Score (logrank) test = 121.7  on 7 df,   p=<2e-16
+
+Analysis of Deviance Table
+ Cox model: response is  Surv(time, status)
+ Model 1: ~ rx + node4 + age + sex
+ Model 2: ~ rx * node4 + age + sex
+   loglik  Chisq Df Pr(>|Chi|)
+1 -2878.2                     
+2 -2878.1 0.2309  2      0.891
+       chisq df     p
+rx     2.015  2 0.365
+node4  5.756  1 0.016
+age    0.436  1 0.509
+sex    0.713  1 0.399
+GLOBAL 9.010  5 0.109
+         chisq df     p
+rx       1.900  2 0.387
+node4    5.844  1 0.016
+age      0.449  1 0.503
+sex      0.711  1 0.399
+rx:node4 3.830  2 0.147
+GLOBAL   9.428  7 0.223
+[1] "rxLev"             "0"                 "0.924440690598153"
+[4] "0.699384523802631" "1.22191807417626" 
+[1] "rxLev"             "1"                 "1.01949622565777" 
+[4] "0.723609812904702" "1.43637155770208" 
+[1] "rxLev+5FU"         "0"                 "0.657151999633891"
+[4] "0.486997615490438" "0.886757423212272"
+[1] "rxLev+5FU"         "1"                 "0.721042648739098"
+[4] "0.497777556345881" "1.04444745383305" 
+[1] 0.8500855
+[1] 911.0000000   0.9584003
+[1] 911.0000000   0.9970729
+[1] 899.0000000   0.9953364
+                [,1]       [,2]     [,3]
+All        10.834616   3.093358 18.57587
+Low         9.785666   1.101222 18.47011
+High       11.887094  -2.631672 26.40586
+Difference  2.101428 -14.816436 19.01929
+R version 4.6.1 (2026-06-24 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_United States.utf8 
+[2] LC_CTYPE=English_United States.utf8   
+[3] LC_MONETARY=English_United States.utf8
+[4] LC_NUMERIC=C                          
+[5] LC_TIME=English_United States.utf8    
+
+time zone: Etc/GMT+4
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] survival_3.8-6
+
+loaded via a namespace (and not attached):
+[1] compiler_4.6.1 Matrix_1.7-5   splines_4.6.1  grid_4.6.1     lattice_0.22-9

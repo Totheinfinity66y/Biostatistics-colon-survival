@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you reuse the analysis, cite this repository and the original study, data and software listed in README.md. Record the commit used."
+title: "Nodal burden and adjuvant treatment benefit in stage III colon cancer: a reanalysis of INT-0035"
+type: software
+authors:
+  - name: "Totheinfinity66y"
+repository-code: "https://github.com/Totheinfinity66y/Biostatistics-colon-survival"
+keywords:
+  - survival analysis
+  - treatment effect heterogeneity
+  - colon cancer
+  - bootstrap
