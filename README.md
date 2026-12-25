@@ -2,7 +2,7 @@
 
 **上海交通大学 BIO3502 生物统计方法课程项目** · INT-0035 随机试验公开数据二次分析
 
-[研究海报 PDF](docs/poster.pdf) · [方法与完整结果](docs/analysis.md) · [数据与变量](data/README.md) · [结果表](results/) · [复现步骤](#reproduce) · [参考文献](#references)
+[A1 插画版 PDF](docs/illustrated/Colon_Survival_Illustrated_A1.pdf) · [PNG 预览](docs/illustrated/Colon_Survival_Illustrated_A1.png) · [SVG 源图](docs/illustrated/Colon_Survival_Illustrated_A1.svg) · [绘图代码与医学插画](docs/illustrated/) · [旧版海报](docs/poster.pdf) · [方法与完整结果](docs/analysis.md) · [数据与变量](data/README.md) · [结果表](results/) · [复现步骤](#reproduce) · [参考文献](#references)
 
 **高受累组的预后较差，但这份数据不足以确定哪一组从联合治疗中获益更多。** 按原始分组，联合治疗相对观察的五年总生存率增益在低受累组为 9.8 个百分点，在高受累组为 11.9 个百分点。两者相差 **2.1 个百分点**，95% 置信区间为 **−14.8 至 +19.0**。这个范围仍允许任一组有较大优势。
 
@@ -63,7 +63,8 @@ python run.py
 - [analyze.py](analyze.py) 生成生存表、风险集、log-rank、Cox 系数、交互检验和比例风险诊断。可选参数 `--download` 会核对上游 CSV 的 SHA-256。
 - [sensitivity.py](sensitivity.py) 进行配对重抽样，固定随机种子 20261224。[figures.py](figures.py) 输出七组 PNG 和 PDF 图。[verify.py](verify.py) 核对输入、样本量、主模型和阈值结果。
 - **R 交叉核对**。安装 R 和 survival 后，执行 `Rscript replicate.R`。脚本读取相同的 CSV，用 survival 复算主要结果，并与 Python 系数和参考数值比较。仓库附有 [R 4.6.1 / survival 3.8-6 的运行输出](results/R_verified.txt)。
-- **可选海报**。在安装了 Noto Sans CJK 和 DejaVu Sans 的 Debian/Ubuntu 环境下运行 `python -m pip install -r requirements-poster.txt`，再运行 `python run.py --poster`。海报是针对本次结果固定排版的版本，脚本会先检查数值。更换数据时需要重新审阅文字及图中标注。
+- **A1 插画版海报**。按[绘图说明](docs/illustrated/README.md)准备字体，运行 `python -m pip install -r docs/illustrated/requirements.txt` 和 `python docs/illustrated/draw.py`。新文件保存在 `docs/illustrated/build/`。
+- **旧版海报**。在安装了 Noto Sans CJK 和 DejaVu Sans 的 Debian/Ubuntu 环境下运行 `python -m pip install -r requirements-poster.txt`，再运行 `python run.py --poster`。海报是针对本次结果固定排版的版本，脚本会先检查数值。更换数据时需要重新审阅文字及图中标注。
 
 <a id="references"></a>
 ## 参考文献与数据归属
